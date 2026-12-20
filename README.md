@@ -4,22 +4,24 @@
 
 ## CPU and RAM
 
-Check usage and memory pressure on this computer and its paired computers. Click the arrows to switch computers, or focus an arrow and press **←** or **→**. Both views use invented readings.
+Check CPU and RAM usage on this computer and its paired computers. The arrows and counter appear only when Infinitary lists more than one computer. Click the arrows to switch computers, or focus an arrow and press **←** or **→**.
+
+Infinitary 0.8.19 shows memory pressure only when the selected computer is a Mac reporting a fresh pressure value. Both examples use invented readings.
 
 ![This computer, 1 of 2: 32% CPU, 60% RAM, 19.2 of 32 GiB used, 12.8 GiB free, normal memory pressure.](docs/this-computer.svg)
 ![Example workstation, 2 of 2: 93% CPU, 88% RAM, 28 of 32 GiB used, 4 GiB free, warning pressure.](docs/workstation.svg)
 
-The panel uses one live feed, `computers.resources`, for computer names and readings. It saves no samples and never polls on its own. Missing readings show a status instead of zero.
+The panel uses one live feed, `computers.resources`, for computer names and readings. It saves no samples and never polls on its own. If a reading is stale or a computer is out of reach, the panel shows a message instead of zero.
 
 ## Add the bundle from Git
 
 One Git link installs every panel in the [runbook](runbook.json). Replace `<repo>` with the absolute path to this local Git repository on the first mate’s computer. Keep the `#` and full commit ID. Send one request to Infinitary’s first mate. If policy blocks the source, stop.
 
-**Install or update to 1.0.1.** Look for “Memory pressure” and more space around the counter.
+**Install or update to 1.0.1.** The pressure row, when present, says “Memory pressure”. With multiple computers, the arrows sit farther from the counter.
 
 > Add or update the 2x panels runbook from Git: `<repo>#e79e1103d186cbbbfdbea539bb25eaa8a2336a10`
 
-**Roll back to 1.0.0.** Expect “RAM pressure”. Use the same Git address. Repeat the first request to restore 1.0.1.
+**Roll back to 1.0.0.** The pressure row, when present, says “RAM pressure”. Use the same Git address. Repeat the first request to restore 1.0.1.
 
 > Install the 2x panels runbook from Git: `<repo>#a668ba86f6a87327981e278c0ad6ca82e185d2cd`
 
@@ -44,6 +46,6 @@ The first folder install asks separately for `computers.resources` and pins the 
 
 The local trial used Infinitary **0.8.19** installer components, disposable profiles and simulated choices. Declining left nothing installed. Reopening the installer at each step of **1.0.0 → 1.0.1 → 1.0.0 → 1.0.1** confirmed one panel and the same read. Declining an extra read or requesting an invalid Git reference left the installed version intact. A separate profile verified the folder install.
 
-Before listing, verify an allowed private HTTPS source (`https://github.com/<owner>/infinitary-panels.git` in place of `<repo>`) and in-app GitHub sign-in with a consenting teammate who has read-only access. In a clean profile, decline 1.0.0 once, then accept it and follow the sequence above. After each app restart, check the commit, label, single panel and unchanged read. Keep the pilot unlisted if any check fails or approval is missing.
+Before listing, verify an allowed private HTTPS source (`https://github.com/<owner>/infinitary-panels.git` in place of `<repo>`) and in-app GitHub sign-in with a consenting teammate who has read-only access. In a clean profile, decline 1.0.0 once, then accept it and follow the sequence above. After each app restart, check the commit, single panel and unchanged read. Use a Mac reporting fresh memory pressure to compare the labels at each step. Without that reading the label check is incomplete. Keep the pilot unlisted until all checks pass and release approval is in place.
 
 </details>
