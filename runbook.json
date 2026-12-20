@@ -3,6 +3,6 @@
   "name": "2x panels",
   "description": "See CPU and RAM usage for this computer and paired computers. The panel saves no readings.",
   "author": "2x Growth Agency",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "panels": ["cpu-and-ram"]
 }

@@ -110,7 +110,7 @@ export default function Panel({ reads, rail, asks }: PanelProps) {
           </div>
         </> : <Empty>RAM unavailable</Empty>}
         {pressure && <div className="details">
-          <span>RAM pressure</span>
+          <span>Memory pressure</span>
           <span className="pressure">
             {alert && <StatusDot tone={alert} label={pressure} nativeTitle={false} />}
             {pressure[0].toUpperCase() + pressure.slice(1)}
