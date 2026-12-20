@@ -26,6 +26,7 @@
 .cpu-and-ram .pager {
   display: flex;
   align-items: center;
+  gap: var(--space-1);
   font: var(--text-xs) var(--font-mono);
   flex: none;
 }
