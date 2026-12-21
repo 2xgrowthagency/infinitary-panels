@@ -1,14 +1,22 @@
 # 2x panels
 
-**CPU and RAM** and **Subscriptions** come together in one [Infinitary runbook](runbook.json) by **2x Growth Agency**. The illustrations below use invented readings.
+To install or update **CPU and RAM** and **Subscriptions** together, copy this into Infinitary:
 
-## Install or update to 1.1.0
+```text
+Add 2x panels from Agent OS.
+Read the Start here table in
+2xgrowthagency/2x-agent-os
+at docs/infinitary/README.md.
+Use only the 2x panels 1.1.0
+Git request with its full commit ID.
+If you can’t verify it, stop.
+```
 
-Once **Agent OS → Start here** lists 1.1.0, tell your first mate:
+Sign in to GitHub in Infinitary 0.8.20 or later with access to both private repositories. Expect **one approval for both panels**. No checkout or file download is needed.
 
-> Add 2x panels from Agent OS.
+Already in [Agent OS → Start here](https://github.com/2xgrowthagency/2x-agent-os/blob/main/docs/infinitary/README.md#start-here)? Use the pinned request there. If the row is missing, the version differs or policy blocks the source, stop. Don’t install from a branch or the repository address alone.
 
-You need Infinitary 0.8.20 or later and a GitHub sign-in in the app with access to the private repository. The reviewed Agent OS row supplies the Git request and full commit ID. If the row is missing, the version differs or policy blocks the source, stop. Don’t install from a branch or the repository address alone.
+## Check the 1.1.0 offer
 
 1. Check the offer: **2x panels**, **2x Growth Agency 1.1.0**, `https://github.com/2xgrowthagency/infinitary-panels.git` followed by `#` and the full commit ID from Agent OS.
 2. Open **Full details**. Expect only **CPU and RAM** → `computers.resources` and **Subscriptions** → `quota.snapshot`. “Every project and your personal workspace” describes where the panels appear, not another read.
@@ -21,7 +29,7 @@ You need Infinitary 0.8.20 or later and a GitHub sign-in in the app with access 
 
 ## CPU and RAM
 
-Check CPU and RAM usage on this computer and its paired computers. The arrows and counter appear only when Infinitary lists more than one computer. Click the arrows to switch computers, or focus an arrow and press **←** or **→**.
+Check CPU and RAM usage on this computer and its paired computers. All illustrations in this guide use invented readings. The arrows and counter appear only when Infinitary lists more than one computer. Click the arrows to switch computers, or focus an arrow and press **←** or **→**.
 
 ![This computer, 1 of 2: 32% CPU, 60% RAM, 19.2 of 32 GiB used, 12.8 GiB free, normal memory pressure.](docs/this-computer.svg)
 ![Example workstation, 2 of 2: 93% CPU, 88% RAM, 28 of 32 GiB used, 4 GiB free, warning pressure.](docs/workstation.svg)
