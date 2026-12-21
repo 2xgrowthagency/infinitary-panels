@@ -1,8 +1,8 @@
 {
   "id": "infinitary-panels",
   "name": "2x panels",
-  "description": "See CPU and RAM usage for this computer and paired computers. The panel saves no readings.",
+  "description": "See CPU and RAM usage on your computers and the remaining allowances and reset times for your AI subscriptions.",
   "author": "2x Growth Agency",
-  "version": "1.0.1",
-  "panels": ["cpu-and-ram"]
+  "version": "1.1.0",
+  "panels": ["cpu-and-ram", "subscriptions"]
 }

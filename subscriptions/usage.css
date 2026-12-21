@@ -1,0 +1,61 @@
+.su-list,
+.su-account {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.su-account {
+  gap: var(--space-1);
+}
+
+.su-columns,
+.su-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+  font-weight: var(--weight-medium);
+}
+
+.su-columns {
+  justify-content: space-between;
+  color: var(--fg-3);
+  font-weight: var(--weight-regular);
+}
+
+.su-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px;
+  column-gap: var(--space-2);
+  align-items: center;
+}
+
+.su-models {
+  grid-column: 1 / -1;
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+
+/* The meter comes just before the reset time, with an optional model list above it. */
+.su-window > :nth-last-child(2) > :first-child {
+  white-space: normal !important;
+}
+
+.su-window > :nth-last-child(2) > :last-child,
+.su-time {
+  text-align: right;
+}
+
+.su-time,
+.su-age {
+  color: var(--fg-2);
+  font: var(--text-xs)/var(--leading-body) var(--font-mono);
+}
+
+.su-age {
+  color: var(--warn);
+}
