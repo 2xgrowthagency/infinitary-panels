@@ -58,8 +58,8 @@ The first folder install asks separately for `computers.resources` and pins the 
 
 ## Add another panel
 
-1. For a panel everyone needs, add a folder like [subscriptions](subscriptions/) with a manifest and only the files it needs. Declare the minimum reads. Leave out personal data, credentials and task IDs.
+Include optional panels in the same bundle. Each new panel starts on for everyone who accepts the update. Staff can hide or show it in **Settings → Panels** without a separate install.
+
+1. Add a folder like [subscriptions](subscriptions/) with a manifest and only the files the panel needs. Declare the minimum reads. Leave out personal data, credentials and task IDs.
 2. Add the folder to `panels` in [runbook.json](runbook.json), bump the bundle version and update the description, examples and expected reads. Keep the runbook ID and Git address unchanged.
 3. Check both themes, permissions, Settings switches, install, declined update, accepted update and rollback in a clean profile. After review and clearance to publish privately, have an ordinary staff member try the full commit pin. Release by updating the reviewed **Agent OS → Start here** request after the trial passes.
-
-**Optional panels stay out of the default bundle.** Infinitary 0.8.20 has no per-panel default-off setting in a manifest. List optional panels separately with a reviewed opt-in install, then use **Settings → Panels** to hide or show them. Adding one to this runbook would switch it on for everyone who accepts the update.
