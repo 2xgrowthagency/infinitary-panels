@@ -1,0 +1,7 @@
+{
+  "name": "2x Growth Agency",
+  "version": "1.0.0",
+  "title": "Subscriptions",
+  "presence": { "code": true },
+  "reads": ["quota.snapshot"]
+}
