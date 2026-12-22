@@ -19,8 +19,9 @@ async function identity(integrations: Integrations) {
   if (matches.length !== 1) return undefined;
   const row = matches[0];
   if (row.health === "needs_reauth") return null;
-  if (row.health !== "ok" || row.held || row.paused ||
-      typeof row.connection !== "string" || !row.connection ||
+  if (row.held || row.paused) return undefined;
+  if (row.health !== "ok") throw new Error("GitHub connection unverified");
+  if (typeof row.connection !== "string" || !row.connection ||
       typeof row.account !== "string" || !/^[a-z0-9][a-z0-9-]{0,38}$/i.test(row.account) ||
       !Array.isArray(row.actions)) return undefined;
   const rule = row.actions.find(action => action.name === "read")?.rule;
@@ -181,7 +182,7 @@ export function watchScorecard(store: Store, integrations: Integrations, show: (
         try { await refresh(saved, user); } finally { busy = false; }
       }
     } catch {
-      if (current()) show(empty(""));
+      if (current()) show({source: "", readings: {}, problem: "unavailable"});
     }
   }
   const unsubscribe = store.subscribe(changed => { if (changed === key) void sync(); });

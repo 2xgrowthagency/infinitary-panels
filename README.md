@@ -56,7 +56,7 @@ See how much of each AI allowance you have left and when it resets. **Last check
 ![Dark example: Account 1 has 72% of its five-hour allowance and 54% of its weekly allowance left.](docs/subscriptions-dark.svg)
 ![Light example: the same allowances and reset times, last checked at 10:00 AM.](docs/subscriptions-light.svg)
 
-The panel reads only `quota.snapshot` from your Infinitary profile. It uses the account labels Infinitary supplies and stays hidden when the snapshot lists no accounts. Neither panel saves readings or contacts providers. Infinitary’s generic “A little data of its own” line describes available storage, not a history of readings.
+The panel reads only `quota.snapshot` from your Infinitary profile. It uses the account labels Infinitary supplies and stays hidden when the snapshot lists no accounts. Neither **CPU and RAM** nor **Subscriptions** saves readings or contacts providers. The offer’s “A little data of its own” describes storage available to the bundle. Scorecard uses it to save dated counts.
 
 ## Scorecard (1.2.0 preview)
 
@@ -64,7 +64,7 @@ On the right rail, click the metric name to cycle through **pull requests closed
 
 ![Illustration of the three period totals and seven daily bars in light and dark themes, with invented counts.](docs/scorecard.svg)
 
-Scorecard starts empty. A dash means no verified count yet, not zero. It fills current totals before older bars. It checks current periods about every five minutes and completed ones about daily, while the drawing runs. It catches up after reopening. A stale time marks an older reading. A partial result, rate limit or unavailable connection can leave gaps. There is no background worker. A collapsed panel can still be running; hiding is not a privacy control.
+Scorecard starts empty. A dash means no verified count yet, not zero. It fills current totals before older bars. It checks current periods about every five minutes and completed ones about daily, while the drawing runs. It catches up after reopening. A stale time marks an older reading. A partial result or rate limit can leave gaps. If Infinitary hasn’t checked the GitHub connection yet or can’t reach GitHub, Scorecard shows **GitHub counts unavailable** and hides totals without deleting saved counts. There is no background worker. A collapsed panel can still be running; hiding is not a privacy control.
 
 **What GitHub can see.** The integration’s read permission is broader than these counts. Scorecard checks the declared connection and searches GitHub only for your authored items by type and date. It requests one item per page, discards the item and uses GitHub’s complete total. Other tools share the search allowance. Scorecard limits searches across windows to at most eight per minute per profile and backs off on limits.
 

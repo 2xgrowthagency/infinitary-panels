@@ -10,7 +10,6 @@ export const metrics = [
   { id: "issues-closed", label: "Issues closed", noun: "issues", singular: "issue", kind: "issue", event: "closed" },
 ] as const;
 export type Metric = typeof metrics[number];
-// Metric-specific keys prevent old creation counts from appearing as closures.
 export const readingKey = (metric: Metric, period: Period) => `${metric.id}:${period.key}`;
 
 export type Period = { start: number; end: number | null; key: string };
