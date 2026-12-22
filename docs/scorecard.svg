@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 206" role="img" aria-labelledby="title">
+  <title id="title">Scorecard example in light and dark themes: two pull requests closed today, two this week and twelve this month</title>
+  <defs>
+    <g id="example" font-family="system-ui, sans-serif" font-size="12" fill="currentColor">
+      <text x="16" y="28" font-weight="600">PRs closed ›</text>
+      <g text-anchor="middle">
+        <text x="53" y="58">Today 2</text><text x="150" y="58">Week 2</text><text x="247" y="58">Month 12</text>
+        <path d="M16 69h74" stroke="#538fe8" stroke-width="2"/>
+        <path d="M36 158v-20m38 20v-40m76 40v-20m38 20v-60m76 60v-40" stroke="#538fe8" stroke-width="18"/>
+        <path d="M16 159h268" stroke="currentColor" opacity=".25"/>
+        <text y="180"><tspan x="36">Wed</tspan><tspan x="74">Thu</tspan><tspan x="112">Fri</tspan><tspan x="150">Sat</tspan><tspan x="188">Sun</tspan><tspan x="226">Mon</tspan><tspan x="264">Tue</tspan></text>
+      </g>
+    </g>
+  </defs>
+  <rect width="300" height="206" rx="12" fill="#f3f5f8"/>
+  <rect x="320" width="300" height="206" rx="12" fill="#1b2027"/>
+  <use href="#example" color="#202630"/><use href="#example" x="320" color="#edf1f6"/>
+</svg>

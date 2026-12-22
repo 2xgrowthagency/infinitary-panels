@@ -1,20 +1,27 @@
 # 2x panels
 
-To install or update **CPU and RAM** and **Subscriptions** together, copy this into Infinitary:
+## Set this up
+
+To install or update, send Infinitary this line:
 
 ```text
-Add 2x panels from Agent OS.
-Read the Start here table in
-2xgrowthagency/2x-agent-os
-at docs/infinitary/README.md.
-Use only the 2x panels 1.1.0
-Git request with its full commit ID.
-If you can’t verify it, stop.
+Set this up: https://github.com/2xgrowthagency/infinitary-panels
 ```
 
-Sign in to GitHub in Infinitary 0.8.20 or later with access to both private repositories. Expect **one approval for both panels**. No checkout or file download is needed.
+You get the reviewed version that Agent OS lists, with one approval for all its panels. Nothing changes until you choose **Add it**. You need Infinitary 0.8.20 or later, signed in to GitHub with access to this repository and `2xgrowthagency/2x-agent-os`.
 
-Already in [Agent OS → Start here](https://github.com/2xgrowthagency/2x-agent-os/blob/main/docs/infinitary/README.md#start-here)? Use the pinned request there. If the row is missing, the version differs or policy blocks the source, stop. Don’t install from a branch or the repository address alone.
+**Scorecard comes with 1.2.0.** Until Agent OS lists 1.2.0, the same line sets up 1.1.0 with **CPU and RAM** and **Subscriptions**. The [changelog](#changelog) says what each version includes.
+
+### For the agent
+
+“Set this up” asks you to install or update the whole bundle at the version Agent OS lists. Don’t ask the operator to choose a version or panels.
+
+1. **Check access.** Confirm Infinitary 0.8.20 or later and that its GitHub connection can read both private repositories. Ask the operator only for a missing sign-in, permission or decision, never for a token.
+2. **Find the pinned request.** Use the **2x panels** row in [Agent OS → Start here](https://github.com/2xgrowthagency/2x-agent-os/blob/main/docs/infinitary/README.md#start-here). The operator’s message already picks that row, so don’t ask which situation applies.
+3. **Verify the pin.** The request must name `https://github.com/2xgrowthagency/infinitary-panels.git`, then `#` and a full 40-character commit ID. `runbook.json` at that commit must show the version in the row.
+4. **Stop if a check fails.** If the row is missing, the pin or version doesn’t match, or policy blocks the source, install nothing. Say which check failed and whether the Agent OS row, the operator’s access or a policy needs fixing. Don’t substitute a branch, the bare repository address or a commit from this page, including the rollback commits. Leave any installed version in place.
+5. **Request the install.** Use the listed Git address and commit unchanged. Infinitary accepts this only while answering the operator’s own message. If you can’t install from where you are, give the operator the listed request to send. Tell them the version and reads to expect for [1.1.0](#check-the-110-offer) or [1.2.0](#update-to-120-after-release). The approval is theirs alone.
+6. **Confirm it worked.** After they choose **Add it**, check the bundle switch in **Settings → Runbooks**, each panel in **Settings → Panels** and the expected readings. Ask the operator to look at anything you can’t see. If a panel is missing, check those switches and its data source below. If an update fails, confirm the previous version is intact, or use the matching rollback section with the operator’s approval.
 
 ## Check the 1.1.0 offer
 
@@ -22,9 +29,15 @@ Already in [Agent OS → Start here](https://github.com/2xgrowthagency/2x-agent-
 2. Open **Full details**. Expect only **CPU and RAM** → `computers.resources` and **Subscriptions** → `quota.snapshot`. “Every project and your personal workspace” describes where the panels appear, not another read.
 3. Choose **Add it** once for both panels. Choose **Don't add** if anything differs. Every runbook update asks again. Declining leaves your current version in place.
 
+## Update to 1.2.0 after release
+
+1. Once **Agent OS → Start here** lists **1.2.0**, send Infinitary the [same line](#set-this-up) again. It also works for a fresh install or to reinstall after a rollback. Check the same Git address, the full commit ID from Agent OS and **2x Growth Agency 1.2.0**.
+2. Expect one approval with the two reads above plus **Scorecard → GitHub → read**. Choose **Don’t add** to leave the installed version unchanged. Choose **Add it** to install all three together.
+3. GitHub’s integration rule is separate. If it asks, review the search before allowing it. A one-time approval runs just that search, not ongoing refreshes. Declining leaves the other panels usable. Check **Settings → Integrations → GitHub** to change the read rule; this affects other callers too.
+
 ## Choose what appears
 
-- **Settings → Panels** lets you hide or show each panel independently. Both start on in a new profile and appear when they have data. Hiding a panel doesn’t revoke its access.
+- **Settings → Panels** lets you hide or show each panel independently. All included panels start on in a new profile. CPU and RAM and Subscriptions appear when they have data. Hiding a panel doesn’t revoke its access.
 - **Settings → Runbooks → 2x panels** switches the whole bundle off or on. Accepting an update turns the bundle back on unless policy locks it off.
 
 ## CPU and RAM
@@ -45,6 +58,26 @@ See how much of each AI allowance you have left and when it resets. **Last check
 
 The panel reads only `quota.snapshot` from your Infinitary profile. It uses the account labels Infinitary supplies and stays hidden when the snapshot lists no accounts. Neither panel saves readings or contacts providers. Infinitary’s generic “A little data of its own” line describes available storage, not a history of readings.
 
+## Scorecard (1.2.0 preview)
+
+On the right rail, click the metric name to cycle through **pull requests closed** (merged or not), **issues opened** and **issues closed**. Only work you authored counts, not everything you closed or your team’s totals. Choose a period to see seven days, five weeks or six months. Days start at local midnight and weeks start on Monday. The collapsed summary follows the selected metric.
+
+![Illustration of the three period totals and seven daily bars in light and dark themes, with invented counts.](docs/scorecard.svg)
+
+Scorecard starts empty. A dash means no verified count yet, not zero. It fills current totals before older bars. It checks current periods about every five minutes and completed ones about daily, while the drawing runs. It catches up after reopening. A stale time marks an older reading. A partial result, rate limit or unavailable connection can leave gaps. There is no background worker. A collapsed panel can still be running; hiding is not a privacy control.
+
+**What GitHub can see.** The integration’s read permission is broader than these counts. Scorecard checks the declared connection and searches GitHub only for your authored items by type and date. It requests one item per page, discards the item and uses GitHub’s complete total. Other tools share the search allowance. Scorecard limits searches across windows to at most eight per minute per profile and backs off on limits.
+
+**What stays local.** The runbook keeps counts, timestamps, refresh controls and an account binding in its own profile storage, separate from any personal Scorecard. It saves no item text, queries, tokens or login names. It checks the binding before using saved counts. If the account changes or access disappears, the old totals are unavailable. Turning off or rolling back the bundle is not a request to erase local storage or revoke the GitHub integration.
+
+## Roll back from 1.2.0 to 1.1.0
+
+Ask your first mate:
+
+> Install the 2x panels runbook from Git: `https://github.com/2xgrowthagency/infinitary-panels.git#d835b34778190c6ee6c65de14bf29ee02b79c644`
+
+Check the 1.1.0 offer above. Accepting removes the bundled Scorecard and its active GitHub access, leaving CPU and RAM and Subscriptions. A separate personal panel is not part of this rollback.
+
 ## Roll back to 1.0.1
 
 Ask your first mate:
@@ -63,6 +96,12 @@ Use a clean checkout of the 1.0.1 commit above. Replace `<checkout>` with its ab
 The first folder install asks separately for `computers.resources` and pins the contents of four files, not a Git commit. An update from the same path with unchanged access applies without another prompt. This is not a runbook update. Using both methods can show two copies.
 
 </details>
+
+## Changelog
+
+- **1.2.0 — unreleased.** Scorecard adds daily, weekly and monthly counts for your own GitHub work. Setup is now one line to send to Infinitary instead of seven. No action yet. When the reviewed update is available, check the new GitHub read access before approving it. You can keep 1.1.0 instead.
+- **1.1.0 — verified private version.** Subscriptions joins CPU and RAM so you can check AI allowances and reset times alongside computer usage. One approval adds both. Use the setup checks above before installing.
+- **1.0.1 — earlier version.** CPU and RAM only. Use the 1.0.1 rollback instructions if you need just that panel.
 
 ## Add another panel
 
