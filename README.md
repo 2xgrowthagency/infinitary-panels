@@ -18,7 +18,7 @@ You get the current reviewed version listed below, with one approval for all its
 Install the 2x panels runbook from Git: https://github.com/2xgrowthagency/infinitary-panels.git#d835b34778190c6ee6c65de14bf29ee02b79c644
 ```
 
-**Scorecard comes with 1.2.0 (unreleased).** Individual single-panel installs are not yet released; the bundle is currently the only available install format. See [CHANGELOG.md](CHANGELOG.md) for what each version includes.
+**Scorecard comes with 1.2.0 (unreleased).** See [CHANGELOG.md](CHANGELOG.md) for what each version includes.
 
 ### For the agent
 
