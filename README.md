@@ -1,6 +1,6 @@
 # 2x panels
 
-Side panels for Infinitary showing computer load, AI plan allowances and GitHub activity. See [CHANGELOG.md](CHANGELOG.md) for release status and history.
+Side panels for [Infinitary](https://getinfinitary.com/downloads/) showing computer load and AI plan allowances. See [CHANGELOG.md](CHANGELOG.md) for release status and history.
 
 ## Set this up
 
@@ -10,30 +10,30 @@ To install or update, send Infinitary this line:
 Set this up: https://github.com/2xgrowthagency/infinitary-panels
 ```
 
-You get the current reviewed version (**1.1.0**), with one approval for all its panels. Nothing changes until you choose **Add it**. You need Infinitary 0.8.20 or later. Installing 1.1.0 does not require a GitHub sign-in; a GitHub connection is needed only for **Scorecard** in 1.2.0.
+You get the current reviewed version listed below, with one approval for all its panels. Nothing changes until you choose **Add it**. You need Infinitary 0.8.20 or later. Installing the current reviewed version does not require a GitHub sign-in; a GitHub connection is needed only for **Scorecard**.
 
-**Current reviewed version (1.1.0):**
+**Current reviewed version (1.1.0 — CPU and RAM and Subscriptions):**
 
 ```text
 Install the 2x panels runbook from Git: https://github.com/2xgrowthagency/infinitary-panels.git#d835b34778190c6ee6c65de14bf29ee02b79c644
 ```
 
-**Scorecard comes with 1.2.0 (unreleased).** Until 1.2.0 is released and listed here, the same line sets up 1.1.0 with **CPU and RAM** and **Subscriptions**. Individual single-panel installs are not yet released; the bundle is currently the only available install format. See [CHANGELOG.md](CHANGELOG.md) for what each version includes.
+**Scorecard comes with 1.2.0 (unreleased).** Individual single-panel installs are not yet released; the bundle is currently the only available install format. See [CHANGELOG.md](CHANGELOG.md) for what each version includes.
 
 ### For the agent
 
 “Set this up” asks you to install or update the whole bundle at the current reviewed version listed above. Don’t ask the operator to choose a version or panels.
 
-1. **Check prerequisites.** Confirm Infinitary 0.8.20 or later. Installing **1.1.0** from this repository does not require a GitHub sign-in or access to any private repository; a GitHub connection is needed only for **Scorecard** in 1.2.0. Ask the operator only for a missing sign-in, permission or decision, never for a token.
-2. **Find the pinned request.** Use the current reviewed install request listed under [Set this up](#set-this-up) above (`Install the 2x panels runbook from Git: https://github.com/2xgrowthagency/infinitary-panels.git#d835b34778190c6ee6c65de14bf29ee02b79c644` for **1.1.0**). The operator’s message already picks that reviewed version, so don’t ask which version or panels to install.
-3. **Verify the pin.** The request must name `https://github.com/2xgrowthagency/infinitary-panels.git`, then `#` and a full 40-character commit ID. `runbook.json` at that commit must show the listed reviewed version (**1.1.0**).
+1. **Check prerequisites.** Confirm Infinitary 0.8.20 or later; if it is missing or older, point the operator to the [Infinitary downloads page](https://getinfinitary.com/downloads/). Installing from this repository does not require a GitHub sign-in or access to any private repository; a GitHub connection is needed only for **Scorecard**. Ask the operator only for a missing sign-in, permission or decision, never for a token.
+2. **Find the pinned request.** Use the current reviewed install request listed under [Set this up](#set-this-up) above. The operator’s message already picks that reviewed version, so don’t ask which version or panels to install.
+3. **Verify the pin.** The request must name `https://github.com/2xgrowthagency/infinitary-panels.git`, then `#` and a full 40-character commit ID. `runbook.json` at that commit must show the listed reviewed version.
 4. **Stop if a check fails.** If the pin or version doesn’t match, or policy blocks the source, install nothing. Say which check failed and what needs fixing. Don’t substitute a branch, the bare repository address, an unreleased commit or a rollback commit. Leave any installed version in place.
 5. **Request the install.** Use the listed Git address and commit unchanged. Infinitary accepts this only while answering the operator’s own message. If you can’t install from where you are, give the operator the listed request to send. Tell them the version and reads to expect for [1.1.0](#check-the-110-offer) or [1.2.0](#update-to-120-after-release). The approval is theirs alone.
 6. **Confirm it worked.** After they choose **Add it**, check the bundle switch in **Settings → Runbooks**, each panel in **Settings → Panels** and the expected readings. Ask the operator to look at anything you can’t see. If a panel is missing, check those switches and its data source below. If an update fails, confirm the previous version is intact, or use the matching rollback section with the operator’s approval.
 
 ## Check the 1.1.0 offer
 
-1. Check the offer: **2x panels**, **2x Growth Agency 1.1.0**, `https://github.com/2xgrowthagency/infinitary-panels.git` followed by `#` and the full commit ID listed in [Set this up](#set-this-up) (`d835b34778190c6ee6c65de14bf29ee02b79c644`).
+1. Check the offer: **2x panels**, **2x Growth Agency 1.1.0**, `https://github.com/2xgrowthagency/infinitary-panels.git#d835b34778190c6ee6c65de14bf29ee02b79c644`.
 2. Open **Full details**. Expect only **CPU and RAM** → `computers.resources` and **Subscriptions** → `quota.snapshot`. “Every project and your personal workspace” describes where the panels appear, not another read.
 3. Choose **Add it** once for both panels. Choose **Don't add** if anything differs. Every runbook update asks again. Declining leaves your current version in place.
 
@@ -92,7 +92,7 @@ Ask your first mate:
 
 > Install the 2x panels runbook from Git: `https://github.com/2xgrowthagency/infinitary-panels.git#e79e1103d186cbbbfdbea539bb25eaa8a2336a10`
 
-Check the same maker and source, version **1.0.1**, and only **CPU and RAM** → `computers.resources`. Accepting removes the bundled Subscriptions panel and its read. Repeat the reviewed 1.1.0 request in [Set this up](#set-this-up) to restore both.
+Check the same maker and source, version **1.0.1**, and only **CPU and RAM** → `computers.resources`. Accepting removes the bundled Subscriptions panel and its read. Repeat the 1.1.0 request in [Roll back from 1.2.0 to 1.1.0](#roll-back-from-120-to-110) to restore both.
 
 <details>
 <summary>CPU and RAM only from a local folder</summary>
@@ -107,7 +107,7 @@ The first folder install asks separately for `computers.resources` and pins the 
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the full release history, status and upgrade notes for **1.2.0 (unreleased)**, **1.1.0 (available)** and **1.0.1**.
+See [CHANGELOG.md](CHANGELOG.md) for the release history, status and upgrade notes.
 
 ## Add another panel
 
@@ -115,7 +115,7 @@ Include optional panels in the same bundle. Each new panel starts on for everyon
 
 1. Add a folder like [subscriptions](subscriptions/) with a manifest and only the files the panel needs. Declare the minimum reads. Leave out personal data, credentials and task IDs.
 2. Add the folder to `panels` in [runbook.json](runbook.json), bump the bundle version and update the description, examples and expected reads. Keep the runbook ID and Git address unchanged.
-3. Check both themes, permissions, Settings switches, install, declined update, accepted update and rollback in a clean profile. After review, have another user try the full commit pin. Release by updating [CHANGELOG.md](CHANGELOG.md) and the reviewed install request in [Set this up](#set-this-up) after the trial passes.
+3. Check both themes, permissions, Settings switches, install, declined update, accepted update and rollback in a clean profile. After review, have another user try the full commit pin. Release by updating [CHANGELOG.md](CHANGELOG.md) and the reviewed install request in [Set this up](#set-this-up) after the trial passes. 2x maintainers also update the matching Agent OS request (not needed by outside readers).
 
 ## License
 
