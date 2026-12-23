@@ -4,9 +4,9 @@ Major updates to **2x panels** (`infinitary-panels`), newest first. See [README.
 
 ## Individual panel installs — Unreleased
 
-- **What changed:** Prepares standalone manifests (`twox-cpu-and-ram`, `twox-subscriptions`, `twox-scorecard`), coverage-check setup guidance and a single-panel release recipe alongside the shared bundle.
-- **Why it matters:** Once released, you can install, update, roll back or remove one panel at a time without replacing the others, while keeping one-approval bundle setup available.
-- **What to do:** Nothing yet. Individual pins remain unreleased pending remote branch proof and a separate ordinary-member trial. No migration is required.
+- **What changed:** Prepares an option to install, update, roll back or remove one panel at a time alongside the full bundle.
+- **Why it matters:** Once available, you will be able to pick individual panels—such as adding Scorecard beside 1.1.0—without replacing the rest of your setup, while keeping one-approval bundle setup available.
+- **What to do:** Nothing yet. Individual panel installs are not available until release checks and a separate trial pass. No migration is needed.
 
 ## 1.2.0 — Unreleased
 

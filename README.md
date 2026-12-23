@@ -18,16 +18,16 @@ You get the current reviewed version listed below, with one approval for all its
 Install the 2x panels runbook from Git: https://github.com/2xgrowthagency/infinitary-panels.git#d835b34778190c6ee6c65de14bf29ee02b79c644
 ```
 
-**Coming next, unreleased:** pick individual panels instead, with one approval per panel — pending remote branch proof and a separate ordinary-member trial. For example, you could keep 1.1.0 and ask “Add Scorecard” or later “Update Scorecard”. That leaves the other installed panels alone, but **Git still downloads the repository again** for each request.
+**Coming next, unreleased:** pick individual panels instead, with one approval per panel, once release checks and a separate trial pass. For example, you could keep 1.1.0 and ask “Add Scorecard” or later “Update Scorecard”. That leaves the other installed panels alone, but **Git still downloads the repository again** for each request.
 
 **Scorecard comes with 1.2.0 (unreleased).** See [CHANGELOG.md](CHANGELOG.md) for what each version includes.
 
 ### For the agent
 
-“Set this up” asks you to install or update the whole bundle at the current reviewed version listed above. Don’t ask the operator to choose a version or panels unless [individual options](#individual-options) are listed here.
+“Set this up” asks you to install or update the whole bundle at the current reviewed version listed above. Don’t ask the operator to choose a version or panels unless reviewed pins for [individual options](#individual-options) are listed under [Set this up](#set-this-up).
 
 1. **Check prerequisites and inventory.** Confirm Infinitary 0.8.20 or later; if it is missing or older, point the operator to the [Infinitary downloads page](https://getinfinitary.com/downloads/). Installing from this repository does not require a GitHub sign-in or access to any private repository; a GitHub connection is needed only for **Scorecard**. Never ask for a token. Check **Settings → Runbooks** and **Settings → Panels**, including hidden, disabled, local and project copies and pending offers. Ask the operator only for a missing sign-in, permission, fact you cannot see, or decision.
-2. **Find the target.** Use the current reviewed install request listed under [Set this up](#set-this-up) above. “Set this up” installs the listed bundle or updates existing installs in place. Never substitute a bundle for a named single. Use [individual options](#individual-options) only once their reviewed pins are listed here.
+2. **Find the target.** Use the current reviewed install request listed under [Set this up](#set-this-up) above. “Set this up” installs the listed bundle or updates existing installs in place. Never substitute a bundle for a named single. Use [individual options](#individual-options) only once their reviewed pins are listed under [Set this up](#set-this-up).
 3. **Skip current versions.** Infinitary 0.8.20 has no update notices or installed version field. For `infinitary-panels`, match its own installed panel IDs by suffix: `cpu-and-ram` alone corresponds to 1.0.1, plus `subscriptions` to 1.1.0, plus `scorecard` to 1.2.0. Use these sets without requiring a past approval. Proceed to a newer listed set; never silently downgrade.
 4. **Verify all pins.** Require `https://github.com/2xgrowthagency/infinitary-panels.git#` plus a full 40-character commit ID. Check the pinned `runbook.json` and panel manifests (including each single’s description suffix) against the listed version, **2x Growth Agency**, expected ID, panels and reads below. If a listing is missing, a pin or version doesn’t match, or policy blocks the source, stop, install nothing, and say which check failed and what needs fixing. Don’t substitute a branch, folder link, bare repository address, unreleased commit or rollback pin. Leave any installed version in place.
 5. **[Check coverage](#coverage-check), then request the install.** Explain versions and access for [1.1.0](#check-the-110-offer), [1.2.0](#update-to-120-after-release) or listed [individual options](#individual-options). Request every selected pin unchanged **in the same operator turn**, without waiting for approvals between requests. Infinitary accepts install requests only while answering the operator’s own message. If you can’t install from where you are, give the operator the verified requests to send together. Each approval is theirs alone and stands on its own; declining leaves that install unchanged.
@@ -59,7 +59,7 @@ Switch a single in Settings. Roll back with its previous reviewed pin and fresh 
 
 ## Update to 1.2.0 after release
 
-1. Once **1.2.0** is released and listed in [Set this up](#set-this-up), follow the [coverage check](#coverage-check), then send Infinitary the [same line](#set-this-up) again. It also works for a fresh install or to reinstall after a rollback. Check the same Git address, the full commit ID listed there and **2x Growth Agency 1.2.0**.
+1. Once **1.2.0** is released and listed in [Set this up](#set-this-up), send Infinitary the [same line](#set-this-up) again. It also works for a fresh install or to reinstall after a rollback. Check the same Git address, the full commit ID listed there and **2x Growth Agency 1.2.0**.
 2. Expect one approval with the two reads above plus **Scorecard → GitHub → read**. Choose **Don’t add** to leave the installed version unchanged. Choose **Add it** to install all three together.
 3. GitHub’s integration rule is separate. If it asks, review the search before allowing it. A one-time approval runs just that search, not ongoing refreshes. Declining leaves the other panels usable. Check **Settings → Integrations → GitHub** to change the read rule; this affects other callers too.
 
@@ -100,7 +100,7 @@ Scorecard starts empty. A dash means no verified count yet, not zero. It fills c
 
 ## Roll back from 1.2.0 to 1.1.0
 
-For either bundle rollback, confirm the installed bundle and follow the [coverage check](#coverage-check).
+Before either bundle rollback, your first mate confirms the installed bundle and runs the [coverage check](#coverage-check).
 
 Ask your first mate:
 
@@ -114,7 +114,7 @@ Ask your first mate:
 
 > Install the 2x panels runbook from Git: `https://github.com/2xgrowthagency/infinitary-panels.git#e79e1103d186cbbbfdbea539bb25eaa8a2336a10`
 
-Check the same maker and source, version **1.0.1**, and only **CPU and RAM** → `computers.resources`. Accepting removes the bundled Subscriptions panel and its read. To restore both, follow the [coverage check](#coverage-check) and repeat the 1.1.0 request in [Roll back from 1.2.0 to 1.1.0](#roll-back-from-120-to-110).
+Check the same maker and source, version **1.0.1**, and only **CPU and RAM** → `computers.resources`. Accepting removes the bundled Subscriptions panel and its read. To restore both, your first mate runs the [coverage check](#coverage-check) and uses the 1.1.0 request in [Roll back from 1.2.0 to 1.1.0](#roll-back-from-120-to-110).
 
 <details>
 <summary>CPU and RAM only from a local folder</summary>
@@ -123,7 +123,7 @@ Use a clean checkout of the 1.0.1 commit above. Replace `<checkout>` with its ab
 
 > Add the CPU and RAM panel from this local folder: `<checkout>/cpu-and-ram`
 
-The first folder install asks separately for `computers.resources` and pins the contents of four files, not a Git commit. An update from the same path with unchanged access applies without another prompt. This is not a runbook update. Apply the [coverage check](#coverage-check) first. Using both methods can show two copies.
+The first folder install asks separately for `computers.resources` and pins the contents of four files, not a Git commit. An update from the same path with unchanged access applies without another prompt. This is not a runbook update. Your first mate runs the [coverage check](#coverage-check) first. Using both methods can show two copies.
 
 </details>
 
@@ -152,6 +152,9 @@ at=$(git rev-parse --verify 'refs/heads/main^{commit}')
 version() {
   git show "$1" | node -e 'const v = JSON.parse(require("fs").readFileSync(0, "utf8")).version; if (!v) process.exit(1); console.log(v)'
 }
+description() {
+  git show "$1" | node -e 'const d = JSON.parse(require("fs").readFileSync(0, "utf8")).description; if (!d) process.exit(1); console.log(d)'
+}
 files=$(git ls-tree --name-only "$at:one-panel")
 while IFS= read -r file; do
   [[ $file =~ ^[a-z][a-z0-9-]*\.json$ ]] || exit 1
@@ -165,18 +168,23 @@ while IFS= read -r file; do
     echo "$f: panel and single versions differ" >&2
     exit 1
   fi
+  desc=$(description "$manifest")
+  if [[ "$desc" != *"Version $next" ]]; then
+    echo "$f: single description does not end with Version $next" >&2
+    exit 1
+  fi
   tree=$(printf '040000 tree %s\t%s\n100644 blob %s\trunbook.json\n' \
     "$folder" "$f" "$manifest" | git mktree)
   previous=''
   set --
   if git show-ref --verify --quiet "$ref"; then
     previous=$(git rev-parse --verify "$ref^{commit}")
-    old_tree=$(git rev-parse --verify "$previous^{tree}")
+    old_tree=$(git rev-parse --verify "${previous}^{tree}")
     if [ "$old_tree" = "$tree" ]; then
       printf '%s unchanged %s\n' "$f" "$previous"
       continue
     fi
-    old=$(version "$previous:runbook.json")
+    old=$(version "${previous}:runbook.json")
     if [ "$next" = "$old" ]; then
       echo "$f changed without a version bump" >&2
       exit 1
@@ -191,7 +199,7 @@ done <<< "$files"
 
 Each branch starts with no parent and advances only from its own prior commit. Never rewrite or delete it: old pins must remain reachable. The installer clones the repository before it checks out the selected commit. Only the selected tree gets installed; smaller trees do not guarantee smaller downloads.
 
-Before any separately authorized publication, compare object IDs with main and test the bundle and singles in disposable profiles, including declined updates, rollback, removal and mixed installs. Require independent review. Before releasing single pins, protect each `panel/<folder>` branch against deletion, verify the published full pins and complete a separate ordinary-member trial before listing each approved version, ID, access and full pinned request in [Set this up](#set-this-up) and [CHANGELOG.md](CHANGELOG.md). Never list a moving branch. 2x maintainers also update the matching Agent OS request after the trial passes (not needed by outside readers).
+Before any separately authorized publication, compare object IDs with main and test the bundle and singles in disposable profiles, including declined updates, rollback, removal and mixed installs. Require independent review. Before releasing single pins, protect each `panel/<folder>` branch against deletion and force pushes (matching `main`), verify the published full pins and complete a separate ordinary-member trial before listing each approved version, ID, access and full pinned request in [Set this up](#set-this-up) and [CHANGELOG.md](CHANGELOG.md). Never list a moving branch. 2x maintainers also update the matching Agent OS request after the trial passes (not needed by outside readers).
 
 ## License
 
