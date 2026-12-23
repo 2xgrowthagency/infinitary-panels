@@ -1,0 +1,8 @@
+{
+  "name": "2x Growth Agency",
+  "version": "1.0.1",
+  "title": "CPU and RAM",
+  "size": "content",
+  "presence": { "code": true },
+  "reads": ["computers.resources"]
+}

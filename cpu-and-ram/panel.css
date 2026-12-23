@@ -1,0 +1,75 @@
+.cpu-and-ram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+.cpu-and-ram .machine,
+.cpu-and-ram .details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.cpu-and-ram .machine-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--fg-1);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+}
+
+.cpu-and-ram .pager {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font: var(--text-xs) var(--font-mono);
+  flex: none;
+}
+
+.cpu-and-ram .usage {
+  display: grid;
+  grid-template-columns: 2.5em minmax(0, 1fr) 3.5em;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--weight-medium);
+}
+
+.cpu-and-ram .track {
+  height: 6px;
+  background: var(--line-1);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.cpu-and-ram .fill {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.cpu-and-ram .value {
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  color: var(--fg-1);
+}
+
+.cpu-and-ram .details {
+  flex-wrap: wrap;
+  font-size: var(--text-xs);
+}
+
+.cpu-and-ram .amount {
+  font-family: var(--font-mono);
+}
+
+.cpu-and-ram .pressure {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--fg-1);
+}
