@@ -137,7 +137,7 @@ Include optional panels in the same bundle. Each new panel starts on for everyon
 
 1. Add a folder like [subscriptions](subscriptions/) with a manifest and only the files the panel needs. Declare the minimum reads. Leave out personal data, credentials and task IDs.
 2. Add the folder to `panels` in [runbook.json](runbook.json), bump the bundle version and update the description, examples and expected reads. Keep the runbook ID and Git address unchanged.
-3. Add the [single manifest](#maintain-the-single-panel-releases) and its [offer row](#individual-options). Update the bundle coverage guide.
+3. Add the [single manifest](#maintain-the-single-panel-releases) and its [offer row](#individual-options). Update the panel ID to version list under [For the agent](#for-the-agent) (step 3, **Skip current versions**).
 4. Check both themes, permissions, Settings switches, install, declined update, accepted update and rollback in a clean profile. After review, have another user try the full commit pin. Release by updating [CHANGELOG.md](CHANGELOG.md) and the reviewed install request in [Set this up](#set-this-up) after the trial passes. 2x maintainers also update the matching Agent OS request (not needed by outside readers).
 
 ## Maintain the single-panel releases
