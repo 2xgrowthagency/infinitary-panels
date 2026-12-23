@@ -1,0 +1,10 @@
+{
+  "id": "twox-subscriptions",
+  "name": "Subscriptions (2x)",
+  "description": "Check AI allowances and reset times. Version 1.0.0",
+  "author": "2x Growth Agency",
+  "version": "1.0.0",
+  "panels": [
+    "subscriptions"
+  ]
+}
