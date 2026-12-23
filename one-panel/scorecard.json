@@ -1,0 +1,10 @@
+{
+  "id": "twox-scorecard",
+  "name": "Scorecard (2x)",
+  "description": "Count your own GitHub pull requests and issues. Version 1.0.0",
+  "author": "2x Growth Agency",
+  "version": "1.0.0",
+  "panels": [
+    "scorecard"
+  ]
+}
