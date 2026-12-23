@@ -2,6 +2,12 @@
 
 Major updates to **2x panels** (`infinitary-panels`), newest first. See [README.md](README.md) for setup, permissions and rollback steps.
 
+## Individual panel installs — Unreleased
+
+- **What changed:** Prepares standalone manifests (`twox-cpu-and-ram`, `twox-subscriptions`, `twox-scorecard`), coverage-check setup guidance and a single-panel release recipe alongside the shared bundle.
+- **Why it matters:** Once released, you can install, update, roll back or remove one panel at a time without replacing the others, while keeping one-approval bundle setup available.
+- **What to do:** Nothing yet. Individual pins remain unreleased pending remote branch proof and a separate ordinary-member trial. No migration is required.
+
 ## 1.2.0 — Unreleased
 
 - **What changed:** Adds the **Scorecard** panel to count your own closed pull requests and your opened and closed issues across seven days, five weeks and six months.
