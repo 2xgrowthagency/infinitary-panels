@@ -1,0 +1,21 @@
+{
+  "api": 2,
+  "title": "Scorecard",
+  "placement": {
+    "x": "right",
+    "y": "top"
+  },
+  "order": 120,
+  "size": "content",
+  "integrations": [
+    {
+      "integration": "github",
+      "actions": [
+        "read"
+      ],
+      "why": "Count your own closed pull requests and opened or closed issues by day, week and month. Keep only counts and refresh state in this profile."
+    }
+  ],
+  "name": "2x Growth Agency",
+  "version": "1.0.0"
+}
