@@ -25,11 +25,13 @@ const startupNames = new Set([
   "起動ディスク", "시동 디스크", "启动磁盘", "啟動磁碟",
 ]);
 
-// Other listed disks hold working copies, so one never stands in for a missing startup disk.
+// A working disk can carry the startup disk's name, and the read has no flag to tell them apart.
+// Two that disagree are refused; one listed alone is taken for the startup disk.
 export function startupStorage(reading: Computers[number]["reading"]) {
   if (reading.status !== "fresh") return;
-  const disk = reading.disks?.find(({ name }) => startupNames.has(name));
-  if (!disk || disk.totalBytes <= 0 || disk.freeBytes < 0 || disk.freeBytes > disk.totalBytes) return;
+  const [disk, ...others] = (reading.disks ?? []).filter(({ name }) => startupNames.has(name));
+  if (!disk || others.some(other => other.freeBytes !== disk.freeBytes || other.totalBytes !== disk.totalBytes)) return;
+  if (disk.totalBytes <= 0 || disk.freeBytes < 0 || disk.freeBytes > disk.totalBytes) return;
   return {
     percentUsed: Math.round(100 * (disk.totalBytes - disk.freeBytes) / disk.totalBytes),
     free: size(disk.freeBytes, GB),

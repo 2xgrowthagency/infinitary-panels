@@ -7,7 +7,6 @@ const startup = { name: "Startup disk", freeBytes: 71_940_702_208, totalBytes: 9
 const working = { name: "Storage", freeBytes: 1_670_205_407_232, totalBytes: 1_999_307_276_288 };
 const reading = disks => ({ status: "fresh", ageMs: 400, ...(disks && { disks }) });
 
-// The request: a small picture of the machine, MacBook Pro, Mac mini or Mac Studio.
 test("a computer's name picks its drawing, and any other name gets the plain one", () => {
   for (const [label, kind] of [
     ["Sam’s MacBook Pro", "notebook"],
@@ -26,7 +25,6 @@ test("a computer's name picks its drawing, and any other name gets the plain one
   ]) assert.equal(machineKind(label), kind, label);
 });
 
-// The request: a storage bar to keep track of available space.
 test("the startup disk gives the used share with free and total space", () => {
   assert.deepEqual(startupStorage(reading([startup])), { percentUsed: 93, free: "71.9", total: "994.7" });
   assert.deepEqual(startupStorage(reading([{ ...startup, freeBytes: 0 }])), { percentUsed: 100, free: "0", total: "994.7" });
@@ -36,6 +34,14 @@ test("the startup disk gives the used share with free and total space", () => {
 test("only the startup disk is counted, once, in whatever order disks arrive", () => {
   for (const disks of [[startup, working], [working, startup], [startup, startup]])
     assert.equal(startupStorage(reading(disks)).free, "71.9");
+});
+
+test("a different disk with the startup disk's name leaves storage unknown, in either order", () => {
+  const sameSize = { ...startup, freeBytes: 412_600_000_000 };
+  const sameFree = { ...startup, totalBytes: working.totalBytes };
+  for (const namesake of [sameSize, sameFree, { ...working, name: "Startvolume" }])
+    for (const disks of [[startup, namesake], [namesake, startup]])
+      assert.equal(startupStorage(reading(disks)), undefined);
 });
 
 test("the startup disk is found when Infinitary is set to another language", () => {
@@ -53,7 +59,6 @@ test("space that was not read stays unknown", () => {
   ]) assert.equal(startupStorage(unread), undefined);
 });
 
-// The request adds storage without changing how RAM reads.
 test("memory still reads in GiB beside storage in GB", () => {
   assert.equal(size(20_615_843_021, GiB), "19.2");
   assert.equal(size(34_359_738_368, GiB), "32");

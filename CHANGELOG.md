@@ -6,7 +6,7 @@ Major updates to **2x panels** (`infinitary-panels`), newest first. See [README.
 
 - **What changed:** **CPU and RAM** shows a small drawing of each MacBook, Mac mini or Mac Studio beside its name, and adds a **Storage** bar with the free and total space on its startup disk.
 - **Why it matters:** You can tell your computers apart at a glance and see which one is running out of space.
-- **What to do:** Nothing yet. When 1.3.0 is available, the update asks for no new access. The Storage bar needs Infinitary 0.8.21 or later on every computer; before that it reads **Storage unavailable**.
+- **What to do:** Nothing yet. When 1.3.0 is available, updating from 1.2.0 asks for no new access. Updating straight from 1.1.0 also adds **Scorecard** and its GitHub read access, so check that before approving. The Storage bar needs Infinitary 0.8.21 or later on every computer; before that it reads **Storage unavailable**. It finds the startup disk by name, so another disk named “Startup disk” can make it read **Storage unavailable** or, if listed alone, be shown instead.
 
 ## Individual panel installs — Unreleased
 
