@@ -2,6 +2,12 @@
 
 Major updates to **2x panels** (`infinitary-panels`), newest first. See [README.md](README.md) for setup, permissions and rollback steps.
 
+## 1.3.0 — Unreleased
+
+- **What changed:** **CPU and RAM** shows a small drawing of each MacBook, Mac mini or Mac Studio beside its name, and adds a **Storage** bar with the free and total space on its startup disk.
+- **Why it matters:** You can tell your computers apart at a glance and see which one is running out of space.
+- **What to do:** Nothing yet. When 1.3.0 is available, the update asks for no new access. The Storage bar needs Infinitary 0.8.21 or later on every computer; before that it reads **Storage unavailable**.
+
 ## Individual panel installs — Unreleased
 
 - **What changed:** Prepares an option to install, update, roll back or remove one panel at a time alongside the full bundle.

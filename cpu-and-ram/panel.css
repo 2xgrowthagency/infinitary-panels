@@ -14,7 +14,12 @@
   gap: var(--space-2);
 }
 
+.cpu-and-ram .machine > svg {
+  flex: none;
+}
+
 .cpu-and-ram .machine-name {
+  flex: 1;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -33,7 +38,7 @@
 
 .cpu-and-ram .usage {
   display: grid;
-  grid-template-columns: 2.5em minmax(0, 1fr) 3.5em;
+  grid-template-columns: 4.2em minmax(0, 1fr) 3em;
   align-items: center;
   gap: var(--space-2);
   font-weight: var(--weight-medium);

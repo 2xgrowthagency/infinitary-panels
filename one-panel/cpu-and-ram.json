@@ -1,9 +1,9 @@
 {
   "id": "twox-cpu-and-ram",
   "name": "CPU and RAM (2x)",
-  "description": "See CPU and RAM usage on connected computers. Version 1.0.1",
+  "description": "See CPU, RAM and storage usage on connected computers. Version 1.1.0",
   "author": "2x Growth Agency",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "panels": [
     "cpu-and-ram"
   ]

@@ -2,7 +2,7 @@ import type { PanelComputerResources, PanelProps } from "@infinitary/contracts";
 import { Empty, IconButton, StatusDot, focusWithRing } from "@infinitary/ui";
 import { useEffect, useRef, useState } from "react";
 import styles from "./panel.css";
-import { displayLabel, selectedIndex } from "./computers";
+import { GiB, displayLabel, machineKind, selectedIndex, size, startupStorage } from "./computers";
 
 type Computers = PanelComputerResources["computers"];
 
@@ -16,10 +16,18 @@ const unavailable = {
   timeout: "Reading timed out",
 };
 
-function gib(bytes: number) {
-  const amount = bytes / 1024 ** 3;
-  return amount > 0 && amount < 0.05 ? "<0.1" : String(Math.round(amount * 10) / 10);
-}
+const drawings = {
+  notebook: <>
+    <rect x="4" y="3" width="20" height="14" rx="1.5" />
+    <path d="M12 4h4M1 17h26l-2 2H3z" />
+  </>,
+  mini: <path d="M2 12l4-5h16l4 5M2 12h24v4q0 1-2 1H4q-2 0-2-1zM20 14.5h1" />,
+  studio: <path d="M3 7l3-4h16l3 4M3 7h22v10q0 2-2 2H5q-2 0-2-2zM7 14h1m3 0h1m5 0h4" />,
+  computer: <>
+    <rect x="3" y="3" width="22" height="13" rx="2" />
+    <path d="M14 16v3m-5 0h10" />
+  </>,
+};
 
 function Meter({ label, value, color }: { label: string; value: number; color: string }) {
   return (
@@ -49,6 +57,7 @@ export default function Panel({ reads, rail, asks }: PanelProps) {
   useEffect(() => select(currentId), [currentId]);
 
   const label = current && displayLabel(current);
+  const storage = current && startupStorage(current.reading);
   const reading = current?.reading;
   const message = reading?.status === "unknown" ? unavailable[reading.reason] : undefined;
   const sample = reading?.status === "fresh" ? reading : undefined;
@@ -81,6 +90,7 @@ export default function Panel({ reads, rail, asks }: PanelProps) {
     <div className="cpu-and-ram">
       <style>{styles}</style>
       <div className="machine">
+        <svg width="26" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{drawings[machineKind(current.label)]}</svg>
         <span className="machine-name" aria-live="polite" title={label}>{label}</span>
         {count > 1 && (
           <div className="pager" onKeyDown={event => {
@@ -105,8 +115,8 @@ export default function Panel({ reads, rail, asks }: PanelProps) {
         {ram != null && total != null && used != null ? <>
           <Meter label="RAM" value={ram} color={alert ? `var(--${alert})` : "var(--fg-2)"} />
           <div className="details">
-            <span><span className="amount">{gib(used)} / {gib(total)} GiB</span> used</span>
-            <span><span className="amount">{gib(total - used)} GiB</span> free</span>
+            <span><span className="amount">{size(used, GiB)} / {size(total, GiB)} GiB</span> used</span>
+            <span><span className="amount">{size(total - used, GiB)} GiB</span> free</span>
           </div>
         </> : <Empty>RAM unavailable</Empty>}
         {pressure && <div className="details">
@@ -116,6 +126,13 @@ export default function Panel({ reads, rail, asks }: PanelProps) {
             {pressure[0].toUpperCase() + pressure.slice(1)}
           </span>
         </div>}
+        {storage ? <>
+          <Meter label="Storage" value={storage.percentUsed} color="var(--fg-2)" />
+          <div className="details">
+            <span><span className="amount">{storage.free} GB</span> free</span>
+            <span><span className="amount">{storage.total} GB</span> total</span>
+          </div>
+        </> : <Empty>Storage unavailable</Empty>}
       </>}
     </div>
   );
