@@ -1,8 +1,8 @@
 {
   "id": "infinitary-panels",
   "name": "2x panels",
-  "description": "See CPU and RAM usage, subscription allowances and reset times, and your GitHub pull request and issue counts.",
+  "description": "See CPU, RAM and storage usage, subscription allowances and reset times, and your GitHub pull request and issue counts.",
   "author": "2x Growth Agency",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "panels": ["cpu-and-ram", "subscriptions", "scorecard"]
 }
